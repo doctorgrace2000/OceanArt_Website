@@ -50,7 +50,7 @@ export default async function InfoPage({ params }: Props) {
             <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink/90">
               <p>
                 {t(
-                  "Ocean Art es un proyecto personal que nace desde la búsqueda del disfrute, y con el tiempo se fue transformando en la interpretación artística. Cada obra fue pensada, sentida y trabajada de manera artesanal en el taller.",
+                  "Ocean Art es un proyecto personal que nace desde la búsqueda del disfrute, y con el tiempo se fue transformando en una interpretación artística. Cada obra fue pensada, sentida y trabajada de manera artesanal en el taller.",
                   "Ocean Art is a personal project that began as a search for joy and, over time, became a form of artistic interpretation. Every piece is conceived, felt and handcrafted in the studio.",
                 )}
               </p>
@@ -154,7 +154,7 @@ export default async function InfoPage({ params }: Props) {
                           {e.venue}
                         </p>
                         <p className="text-sm text-ink/75">
-                          {e.kind} · {e.place}
+                          {e.kind}{e.place ? ` · ${e.place}` : ""}
                           {e.detail ? ` · ${e.detail}` : ""}
                         </p>
                         {e.awards && (

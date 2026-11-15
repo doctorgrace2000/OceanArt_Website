@@ -24,6 +24,20 @@ export const exhibitions: Exhibition[] = [
   },
   {
     year: 2026,
+    venue: "Museo Florencio Molina Campos",
+    place: "La Plata, Buenos Aires",
+    title: "Salón Principal de Artes Visuales",
+    kind: "Muestra colectiva",
+  },
+  {
+    year: 2026,
+    venue: "Atelier Benito · La Tomada",
+    place: "",
+    title: "Imaginería",
+    kind: "Muestra colectiva",
+  },
+  {
+    year: 2026,
     venue: "Feria Puro Diseño · La Rural",
     place: "Buenos Aires",
     kind: "Feria de diseño",
