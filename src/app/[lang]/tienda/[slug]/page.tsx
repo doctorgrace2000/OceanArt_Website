@@ -19,6 +19,7 @@ import { localizeProduct } from "@/data/products.en";
 import { Link } from "@/i18n/client";
 import { alternates, asLocale, localizePath, pick, type Locale } from "@/i18n/config";
 import { currencyFor, formatPrice, toCurrency } from "@/lib/format";
+import PriceTag from "@/components/PriceTag";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -125,13 +126,13 @@ export default async function ProductPage({ params }: Props) {
           <h1 className="mt-1 text-3xl font-medium tracking-tight text-navy md:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-4 text-2xl text-ink">
+          <div className="mt-4 text-2xl text-ink">
             {product.price === null ? (
               <span className="text-stone">{t("Precio a cotizar", "Price on request")}</span>
             ) : (
-              formatPrice(product.price, locale)
+              <PriceTag product={product} locale={locale} size="lg" />
             )}
-          </p>
+          </div>
 
           {bundlesWith(product.slug).map((b) => {
             const bundle = localizeProduct(b, locale);

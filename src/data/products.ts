@@ -15,6 +15,8 @@ export interface Product {
   alsoIn?: Category[];
   /** Precio en ARS. `null` = se cotiza por WhatsApp (no se agrega al carrito). */
   price: number | null;
+  /** Precio anterior (en ARS) cuando la obra está en oferta: se muestra tachado. */
+  compareAtPrice?: number;
   availability: Availability;
   short: string;
   description: string;
@@ -119,7 +121,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 630000,
+    price: 504000,
+    compareAtPrice: 630000,
     availability: "a-pedido",
     featured: true,
     short: "Alfombra orquídea lila con manchas y centro bordó en relieve.",
@@ -136,7 +139,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 595000,
+    price: 476000,
+    compareAtPrice: 595000,
     availability: "a-pedido",
     short: "Alfombra orquídea blanca con nervaduras violetas.",
     description:
@@ -152,7 +156,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 530000,
+    price: 424000,
+    compareAtPrice: 530000,
     availability: "a-pedido",
     short: "Alfombra orquídea blanca con moteado y centro bordó.",
     description:
@@ -168,7 +173,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 570000,
+    price: 456000,
+    compareAtPrice: 570000,
     availability: "a-pedido",
     short: "Alfombra orquídea púrpura de pétalos alargados.",
     description:
@@ -186,7 +192,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 520000,
+    price: 416000,
+    compareAtPrice: 520000,
     availability: "unico",
     short: "Alfombra de musgos en verdes, amarillos y tierras.",
     description:
@@ -201,7 +208,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 520000,
+    price: 416000,
+    compareAtPrice: 520000,
     availability: "unico",
     short: "Alfombra de musgos, pareja de Verde Musgo.",
     description:
@@ -216,7 +224,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 950000,
+    price: 760000,
+    compareAtPrice: 950000,
     availability: "unico",
     short: "Verde Musgo y Verde Musgo II juntas, con precio especial.",
     description:
@@ -237,7 +246,8 @@ export const products: Product[] = [
     year: 2026,
     category: "alfombra",
     alsoIn: ["tapiz"],
-    price: 400000,
+    price: 320000,
+    compareAtPrice: 400000,
     availability: "unico",
     short: "Piezas de musgo para componer en piso o pared.",
     description:
@@ -254,7 +264,8 @@ export const products: Product[] = [
     name: "Dúo",
     year: 2025,
     category: "alfombra",
-    price: 900000,
+    price: 720000,
+    compareAtPrice: 900000,
     availability: "a-pedido",
     featured: true,
     short: "Par de alfombras musgo de formas libres, para pared o piso.",
@@ -287,7 +298,8 @@ export const products: Product[] = [
     name: "Banco Musgo I",
     year: 2026,
     category: "objeto",
-    price: 350000,
+    price: 297500,
+    compareAtPrice: 350000,
     availability: "a-pedido",
     short: "Banco de madera de eucaliptus con funda de tufting en lana.",
     description:
@@ -301,7 +313,8 @@ export const products: Product[] = [
     name: "Banco Musgo II",
     year: 2026,
     category: "objeto",
-    price: 350000,
+    price: 297500,
+    compareAtPrice: 350000,
     availability: "unico",
     short: "Banco de eucaliptus con funda redonda de tufting en verdes y amarillo.",
     description:
@@ -315,7 +328,8 @@ export const products: Product[] = [
     name: "Banco Musgo III",
     year: 2026,
     category: "objeto",
-    price: 350000,
+    price: 297500,
+    compareAtPrice: 350000,
     availability: "unico",
     short: "Banco de eucaliptus con funda cuadrada de tufting en amarillos y verdes.",
     description:
@@ -329,7 +343,8 @@ export const products: Product[] = [
     name: "Trío de bancos Musgo",
     year: 2026,
     category: "objeto",
-    price: 870000,
+    price: 739500,
+    compareAtPrice: 870000,
     availability: "a-pedido",
     short: "Juego de tres bancos Musgo con asientos en verdes distintos.",
     description:
@@ -357,7 +372,8 @@ export const products: Product[] = [
     name: "Nido",
     year: 2026,
     category: "objeto",
-    price: 330000,
+    price: 264000,
+    compareAtPrice: 330000,
     availability: "unico",
     featured: true,
     short: "Objeto colgante en técnica coiling, con soga teñida a mano.",
@@ -374,7 +390,8 @@ export const products: Product[] = [
     name: "Base Modular I",
     year: 2026,
     category: "objeto",
-    price: 150000,
+    price: 120000,
+    compareAtPrice: 150000,
     availability: "unico",
     short: "Dos flores de pétalos lilas sobre una base de tallos enroscados.",
     description:
@@ -387,7 +404,8 @@ export const products: Product[] = [
     name: "Base Modular II",
     year: 2026,
     category: "objeto",
-    price: 120000,
+    price: 96000,
+    compareAtPrice: 120000,
     availability: "unico",
     short: "Flor de pétalos circulares y centro violeta, con tallo y base verdes.",
     description:
@@ -400,7 +418,8 @@ export const products: Product[] = [
     name: "Base Modular III",
     year: 2026,
     category: "objeto",
-    price: 120000,
+    price: 96000,
+    compareAtPrice: 120000,
     availability: "unico",
     short: "Flor de pétalos lilas filiformes y centro violeta en relieve.",
     description:
@@ -715,6 +734,12 @@ export const relatedProducts = (product: Product, limit = 4): Product[] => {
   );
   return [...same, ...rest].slice(0, limit);
 };
+
+/** % de descuento si la obra está en oferta (850.000 → 680.000 = 20). */
+export const discountPercent = (product: Product): number | null =>
+  product.price !== null && product.compareAtPrice && product.compareAtPrice > product.price
+    ? Math.round((1 - product.price / product.compareAtPrice) * 100)
+    : null;
 
 /** Cantidad máxima que se puede llevar de una obra. */
 export const maxQty = (product: Product): number =>

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/Icons";
 import { categoryLabel, type Product } from "@/data/products";
 import { Link, useI18n } from "@/i18n/client";
+import PriceTag from "@/components/PriceTag";
 
 const AUTOPLAY_MS = 4500;
 
@@ -19,7 +20,7 @@ const targetLeft = (track: HTMLElement, slide: HTMLElement) => {
 };
 
 export default function CollectionCarousel({ products: source }: { products: Product[] }) {
-  const { locale, t, price, product: localize } = useI18n();
+  const { locale, t, product: localize } = useI18n();
   const products = source.map(localize);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -103,7 +104,7 @@ export default function CollectionCarousel({ products: source }: { products: Pro
                 <h3 className="mt-1 truncate text-lg font-medium text-navy">{product.name}</h3>
               </div>
               <p className="shrink-0 pt-1 text-[15px] text-ink">
-                {product.price === null ? t("Consultar", "Inquire") : price(product.price)}
+                {product.price === null ? t("Consultar", "Inquire") : <PriceTag product={product} locale={locale} />}
               </p>
             </div>
           </Link>

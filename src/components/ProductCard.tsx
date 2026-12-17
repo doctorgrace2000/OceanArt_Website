@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { categoryLabel, categoryName, type Product } from "@/data/products";
 import { Link, useI18n } from "@/i18n/client";
+import PriceTag from "@/components/PriceTag";
 
 export default function ProductCard({
   product: source,
@@ -13,7 +14,7 @@ export default function ProductCard({
   priority?: boolean;
   className?: string;
 }) {
-  const { locale, t, price, product: localize } = useI18n();
+  const { locale, t, product: localize } = useI18n();
   const product = localize(source);
   const sold = product.availability === "vendido";
   return (
@@ -46,7 +47,7 @@ export default function ProductCard({
           </p>
         </div>
         <p className="shrink-0 text-[15px] text-navy">
-          {product.price === null ? t("Consultar", "Inquire") : price(product.price)}
+          {product.price === null ? t("Consultar", "Inquire") : <PriceTag product={product} locale={locale} />}
         </p>
       </div>
     </Link>
