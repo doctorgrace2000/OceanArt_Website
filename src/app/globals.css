@@ -38,6 +38,21 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  /* Estética del sitio: todo el texto en minúscula (el texto real queda bien escrito para SEO). */
+  text-transform: lowercase;
+}
+
+/* Tailwind resetea el text-transform de los botones: que hereden la minúscula. */
+button {
+  text-transform: inherit;
+}
+
+/* Lo que se escribe o se copia tal cual mantiene sus mayúsculas: formularios, número de pedido, CBU, alias. */
+input,
+textarea,
+select,
+.keep-case {
+  text-transform: none;
 }
 
 ::selection {

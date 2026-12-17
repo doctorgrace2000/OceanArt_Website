@@ -75,7 +75,7 @@ export default function OrderConfirmation({ id }: { id: string }) {
         </h1>
         <p className="mt-2 text-ink/80">
           {t("Registramos tu pedido", "We received your order")}{" "}
-          <strong className="text-navy">{order.id}</strong> {t("el", "on")}{" "}
+          <strong className="keep-case text-navy">{order.id}</strong> {t("el", "on")}{" "}
           {formatDate(order.createdAt, locale)}.{" "}
           {byTransfer
             ? t(
@@ -114,7 +114,7 @@ export default function OrderConfirmation({ id }: { id: string }) {
             <BankRow label="Importe" value={money(order.subtotal)} copy copyValue={String(order.subtotal)} />
           </dl>
           <p className="mt-5 text-sm text-white/70">
-            Poné el número de pedido <strong className="text-white">{order.id}</strong> en el concepto
+            Poné el número de pedido <strong className="keep-case text-white">{order.id}</strong> en el concepto
             si tu banco lo permite.
           </p>
         </section>
@@ -198,8 +198,8 @@ function BankRow({
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl bg-white/10 px-4 py-3">
       <div className="min-w-0">
-        <dt className="text-xs uppercase tracking-wider text-white/60">{label}</dt>
-        <dd className="truncate font-medium tabular-nums">{value}</dd>
+        <dt className="text-xs tracking-wider text-white/60">{label}</dt>
+        <dd className="keep-case truncate font-medium tabular-nums">{value}</dd>
       </div>
       {copy && (
         <span className="[&>button]:border-white/30 [&>button]:text-white [&>button:hover]:bg-white/10">
